@@ -1,0 +1,110 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+}
+body{
+    min-height: 100vh;
+    background-color: #f8e8f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.envelope-wrapper{
+    position: relative;
+}
+
+#envelope{
+    position: relative;
+    width: 280px;
+    height: 180px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    background-color: #ff9a8b;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.flap{
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    transform-origin: top center;
+    transition: all 0.5s ease-in-out;
+}
+
+.flap.front{
+    top: 0;
+    border-top: 90px solid #ff9a8b;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    z-index: 3;
+}
+
+.flap.back{
+    top: 0;
+    border-top: 90px solid #ff7a66;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    z-index: 1;
+}
+
+.letter{
+    position: absolute;
+    bottom: 0; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 80%;
+    background-color: white;
+    border-radius: 4px;
+    padding: 1.2rem;
+    text-align: center;
+    transition: all 0.5s ease-in-out;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.words{
+    margin: 0.6rem 0;
+    font-style: italic;
+    color: #444;
+    opacity: 0;
+    transition: all 0.5s ease-in-out;
+}
+
+#envelope.open .flap.front{
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+#envelope.open .letter{
+    transform: translateX(-50%) translateY(-80px);
+    height: 260px;
+}
+
+#envelope.open .words{
+    opacity: 1;
+}
+
+.buttons{
+    display: flex;
+    gap: 1rem;}
+
+button{
+    padding: 0.6rem 2rem;
+    border: 2px solid #ff7a66;
+    background: white;
+    color: #ff7a66;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button:hover{
+    background-color: #ff7a66;
+    color: white;
+}
